@@ -1,0 +1,19 @@
+services:
+  keycloak-brin:
+    tty: true
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - KC_DB=postgres
+      - KC_DB_URL=jdbc:postgresql://db:5432/db_sso_brin
+      - KC_DB_USERNAME=postgres
+      - KC_DB_PASSWORD=postgres
+      - KC_HOSTNAME=host.docker.internal
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_LOG_LEVEL=DEBUG
+      - TZ=Asia/Jakarta
+    ports:
+      - "89:8080"
+    command: start-dev
