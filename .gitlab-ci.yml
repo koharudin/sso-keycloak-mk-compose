@@ -23,6 +23,8 @@ Build:
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY_ENDPOINT -u "$CI_REGISTRY_USER" --password-stdin
     - docker build -t $IMAGE_TAG .
+    #- docker tag $IMAGE_TAG kubedevhub.brin.go.id/$IMAGE_TAG
+    - echo $IMAGE_TAG
     - docker push $IMAGE_TAG
     - ([ "${CI_COMMIT_REF_NAME}" == "master" ] && docker build -t $IMAGE_TAG_LATEST .) || echo "Not latest build"
     - ([ "${CI_COMMIT_REF_NAME}" == "master" ] && docker push $IMAGE_TAG_LATEST) || echo "Not latest build"
